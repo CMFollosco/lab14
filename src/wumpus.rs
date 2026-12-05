@@ -272,3 +272,22 @@ fn hazards_are_distinct() {
     //   one for `all_distinct` (a list with a repeat and a list without),
     //   one for `exits` on a known room.
 }
+#[test]
+fn contains_test() {
+    assert!(!contains(&[], 5));
+    assert!(contains(&[1, 2, 3], 3));
+    assert!(!contains(&[1, 2, 3], 4));
+}
+
+#[test]
+fn all_distinct_test() {
+    assert!(all_distinct(&[]));
+    assert!(all_distinct(&[1]));
+    assert!(all_distinct(&[1, 2, 3]));
+    assert!(!all_distinct(&[1, 2, 3, 4, 5, 1]));
+}
+
+#[test]
+fn exits_room_one() {
+    assert_eq!(exits(1), [2, 5, 8]);
+}
