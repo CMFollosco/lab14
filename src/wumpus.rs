@@ -4,7 +4,6 @@
 // TODO (Lab 14): refactor this into a 20-room cave stored as a table, with two pits and
 // two bat rooms.
 // TODO: remove the next line once every item below is used.
-#![allow(dead_code)]
 
 use crate::input::{read_int, read_line_trimmed};
 use rand::RngExt;
@@ -169,7 +168,7 @@ fn read_exit(room: u32, prompt: &str) -> u32 {
 
 pub fn play() {
     let (mut player, pits, bats, mut wumpus) = place_hazards();
-    let mut arrows = 3;
+    let mut arrows = ARROWS;
     println!("You enter the cave with {arrows} arrows.");
     loop {
         println!();
