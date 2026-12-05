@@ -62,19 +62,39 @@ pub fn exits(room: u32) -> [u32; 3] {
 pub fn is_exit(room: u32, target: u32) -> bool {
     contains(&exits(room), target)
 }
-pub fn print_warnings(room: u32, pit: u32, bats: u32, wumpus: u32) {
-    let [a, b, c] = exits(room);
-    if a == pit || b == pit || c == pit {
+pub fn print_warnings(room: u32, pits: &[u32], bats: &[u32], wumpus: u32) {
+    let exits = exits(room);
+
+    let mut pit_warning = false;
+    let mut bat_warning = false;
+    let mut wumpus_warning = false;
+
+    for exit in exits {
+        if contains(pits, exit) {
+            pit_warning = true;
+        }
+
+        if contains(bats, exit) {
+            bat_warning = true;
+        }
+
+        if exit == wumpus {
+            wumpus_warning = true;
+        }
+    }
+
+    if pit_warning {
         println!("You feel a draft.");
     }
-    if a == bats || b == bats || c == bats {
+
+    if bat_warning {
         println!("You hear rustling.");
     }
-    if a == wumpus || b == wumpus || c == wumpus {
+
+    if wumpus_warning {
         println!("You smell a Wumpus.");
     }
 }
-
 /// Returns (player, pit, bats, wumpus), all in different rooms.
 pub fn place_hazards() -> (u32, u32, u32, u32) {
     let mut rng = rand::rng();
@@ -130,7 +150,7 @@ pub fn play() {
         println!();
         let [a, b, c] = exits(player);
         println!("You are in room {player}. Exits: {a}, {b}, {c}.");
-        print_warnings(player, pit, bats, wumpus);
+        print_warnings(player, &[pit], &[bats], wumpus);
         print!("Move or shoot (m/s)? ");
         io::stdout().flush().expect("failed to flush output");
         let action = read_line_trimmed().to_ascii_lowercase();
